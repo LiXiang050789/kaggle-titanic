@@ -31,7 +31,7 @@ data = np.array(data)
 # information and just say anything over 30 is just in the last bin so we add a ceiling
 fare_ceiling = 40
 
-data[data[0::,8].astype(np.float) >= fare_ceiling, 8] = fare_ceiling - 1.0
+data[data[0::,8].astype(float) >= fare_ceiling, 8] = fare_ceiling - 1.0
 fare_bracket_size = 10
 number_of_price_brackets = fare_ceiling / fare_bracket_size
 number_of_classes = 3 # There were 1st, 2nd and 3rd classes on board
@@ -40,23 +40,23 @@ number_of_classes = 3 # There were 1st, 2nd and 3rd classes on board
 survival_table = np.zeros([2,number_of_classes,number_of_price_brackets],float)
 
 # I can now find the stats of all the women and men on board
-for i in xrange(number_of_classes):
-    for j in xrange(number_of_price_brackets):
+for i in range(number_of_classes):
+    for j in range(number_of_price_brackets):
 
         women_only_stats = data[ (data[0::,3] == "female") \
-                                 & (data[0::,1].astype(np.float) == i+1) \
-                                 & (data[0:,8].astype(np.float) >= j*fare_bracket_size) \
-                                 & (data[0:,8].astype(np.float) < (j+1)*fare_bracket_size), 0]
+                                 & (data[0::,1].astype(float) == i+1) \
+                                 & (data[0:,8].astype(float) >= j*fare_bracket_size) \
+                                 & (data[0:,8].astype(float) < (j+1)*fare_bracket_size), 0]
 
         men_only_stats = data[ (data[0::,3] != "female") \
-                                 & (data[0::,1].astype(np.float) == i+1) \
-                                 & (data[0:,8].astype(np.float) >= j*fare_bracket_size) \
-                                 & (data[0:,8].astype(np.float) < (j+1)*fare_bracket_size), 0]
+                                 & (data[0::,1].astype(float) == i+1) \
+                                 & (data[0:,8].astype(float) >= j*fare_bracket_size) \
+                                 & (data[0:,8].astype(float) < (j+1)*fare_bracket_size), 0]
 
                                  #if i == 0 and j == 3:
 
-        survival_table[0,i,j] = np.mean(women_only_stats.astype(np.float))  # Women stats
-        survival_table[1,i,j] = np.mean(men_only_stats.astype(np.float))    # Men stats
+        survival_table[0,i,j] = np.mean(women_only_stats.astype(float))  # Women stats
+        survival_table[1,i,j] = np.mean(men_only_stats.astype(float))    # Men stats
 
 # Since in python if it tries to find the mean of an array with nothing in it
 # such that the denominator is 0, then it returns NaN, we can convert these to 0
@@ -80,7 +80,7 @@ header = test_file_obect.next()
 # First thing to do is bin up the price file
 for row in test_file_obect:
 
-    for j in xrange(number_of_price_brackets):
+    for j in range(number_of_price_brackets):
         # If there is no fare then place the price of the ticket
         # According to class
         try:

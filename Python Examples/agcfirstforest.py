@@ -39,10 +39,10 @@ train_data[train_data[0::,10] == 'Q', 10] = 2
 
 # All the ages with no data make the median of the data
 train_data[train_data[0::,4] == '',4] = np.median(train_data[train_data[0::,4]\
-                                           != '',4].astype(np.float))
+                                           != '',4].astype(float))
 # All missing embarks just make them embark from most common place
 train_data[train_data[0::,10] == '',10] = np.round(np.mean(train_data[train_data[0::,10]\
-                                                   != '',10].astype(np.float)))
+                                                   != '',10].astype(float)))
 
 train_data = np.delete(train_data,[2,7,9],1) #remove the name data, cabin and ticket
 # I need to do the same with the test data now so that the columns are in the same
@@ -62,16 +62,16 @@ test_data[test_data[0::,9] =='Q',9] = 2
 
 # All the ages with no data make the median of the data
 test_data[test_data[0::,3] == '',3] = np.median(test_data[test_data[0::,3]\
-                                           != '',3].astype(np.float))
+                                           != '',3].astype(float))
 # All missing embarks just make them embark from most common place
 test_data[test_data[0::,9] == '',9] = np.round(np.median(test_data[test_data[0::,9]\
-                                                   != '',9].astype(np.float)))
+                                                   != '',9].astype(float)))
 # All the missing prices assume median of their respective class
-for i in xrange(np.size(test_data[0::,0])):
+for i in range(np.size(test_data[0::,0])):
     if test_data[i,7] == '':
         test_data[i,7] = np.median(test_data[(test_data[0::,7] != '') &\
                                              (test_data[0::,0] == test_data[i,0])\
-            ,7].astype(np.float))
+            ,7].astype(float))
 
 test_data = np.delete(test_data,[1,6,8],1) # Remove the name data, cabin and ticket
 
